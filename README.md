@@ -4,6 +4,14 @@ A Lethal Company mod that brings back Beetle Bulls: passive bulls made of metal 
 
 **Status:** early skeleton. The plugin loads and logs a message. There are no bulls yet.
 
+## Design
+
+- Passive metal bulls, about Eyeless Dog size
+- Wander about their own business, drawn to bridges and the ship
+- Never break bridges
+- Can come aboard the ship
+- When hit: a short charge that does light damage but knocks the player far, then calm again
+
 ## Roadmap
 
 1. Plugin loads in game
