@@ -28,6 +28,9 @@ namespace BeetleBulls
             agent.enabled = true;
             PaintMetal();
             base.Start();
+
+            var scan = GetComponentInChildren<ScanNodeProperties>();
+            scan.creatureScanID = BullPrefab.Bestiary.creatureFileID;
         }
 
         // The game uses HDRP, so the default cube material has to be replaced.

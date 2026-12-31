@@ -27,7 +27,9 @@ namespace BeetleBulls
                 "Outdoor spawn weight on every moon. Raise it (e.g. 1000) while testing.");
 
             BullPrefab.Register(rarity.Value);
-            new Harmony(Guid).PatchAll(typeof(Stowaways));
+            var harmony = new Harmony(Guid);
+            harmony.PatchAll(typeof(Stowaways));
+            harmony.PatchAll(typeof(Bridges));
 
             Log.LogInfo($"{Name} {Version} loaded. Moo.");
         }

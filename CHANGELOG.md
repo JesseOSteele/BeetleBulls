@@ -4,3 +4,5 @@
 
 - First draft: placeholder bull that wanders, visits bridges and the ship, and shoves back
 - Take-off: hop off or ride along
+- Walk animation, generated clank and moo, bestiary entry
+- Bridges ignore bulls

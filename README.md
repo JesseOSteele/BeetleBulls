@@ -2,7 +2,7 @@
 
 A Lethal Company mod that brings back Beetle Bulls: passive bulls made of metal that go about their own business.
 
-**Status:** first playable draft with a boxy placeholder bull. It builds, but has not been tested in game.
+**Status:** first draft with a blocky bull, simple walk animation, generated sounds and a bestiary entry. It builds, but has not been tested in game.
 
 ## Design
 
@@ -32,9 +32,8 @@ Install **BepInExPack** and **LethalLib** in your profile, then copy `bin/Releas
 
 ## To do
 
-- Test in game, including whether a bull can collapse a bridge
-- Proper model and animations
-- Sounds and a bestiary entry
+- Test everything in game, including the bridge protection
+- Replace the block model with a proper one
 
 ## Licence
 

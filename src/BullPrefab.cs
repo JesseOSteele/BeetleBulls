@@ -11,6 +11,7 @@ namespace BeetleBulls
         private const int ScanNodeLayer = 22;
 
         internal static EnemyType Type = null!;
+        internal static TerminalNode Bestiary = null!;
 
         internal static void Register(int rarity)
         {
@@ -27,13 +28,28 @@ namespace BeetleBulls
             Type.probabilityCurve = AnimationCurve.Linear(0f, 1f, 1f, 1f);
             Type.numberSpawnedFalloff = AnimationCurve.Linear(0f, 1f, 1f, 0.5f);
 
-            Part(prefab, "Body", new Vector3(0f, 2f, 0f), new Vector3(1.6f, 1.4f, 2.8f));
-            Part(prefab, "Head", new Vector3(0f, 2.3f, 1.8f), new Vector3(1f, 1f, 0.9f));
-            Part(prefab, "HornLeft", new Vector3(-0.7f, 2.9f, 1.9f), new Vector3(0.7f, 0.18f, 0.18f));
-            Part(prefab, "HornRight", new Vector3(0.7f, 2.9f, 1.9f), new Vector3(0.7f, 0.18f, 0.18f));
+            Part(prefab, "Body", new Vector3(0f, 2f, -0.1f), new Vector3(1.5f, 1.3f, 2.4f));
+            Part(prefab, "Shoulders", new Vector3(0f, 2.25f, 0.8f), new Vector3(1.8f, 1.5f, 0.9f));
+            Part(prefab, "Rump", new Vector3(0f, 2.05f, -1.35f), new Vector3(1.6f, 1.15f, 0.5f));
+            Part(prefab, "Tail", new Vector3(0f, 1.9f, -1.7f), new Vector3(0.15f, 1f, 0.15f));
+
+            GameObject head = Child(prefab, "HeadPivot", new Vector3(0f, 2.3f, 1.3f), 0);
+            Part(head, "Head", new Vector3(0f, 0f, 0.45f), new Vector3(1f, 0.95f, 0.8f));
+            Part(head, "Snout", new Vector3(0f, -0.25f, 1f), new Vector3(0.7f, 0.45f, 0.4f));
+            foreach (float side in new[] { -1f, 1f })
+            {
+                Part(head, "Horn", new Vector3(side * 0.75f, 0.35f, 0.45f), new Vector3(0.6f, 0.2f, 0.2f));
+                Part(head, "HornTip", new Vector3(side * 1f, 0.6f, 0.45f), new Vector3(0.16f, 0.4f, 0.16f));
+            }
+
+            // Order matters for the walk: front left, back left, front right, back right.
             foreach (float x in new[] { -0.55f, 0.55f })
-                foreach (float z in new[] { -1f, 1f })
-                    Part(prefab, "Leg", new Vector3(x, 0.65f, z), new Vector3(0.4f, 1.3f, 0.4f));
+                foreach (float z in new[] { 0.8f, -1.1f })
+                {
+                    GameObject hip = Child(prefab, "LegPivot", new Vector3(x, 1.5f, z), 0);
+                    Part(hip, "Leg", new Vector3(0f, -0.65f, 0f), new Vector3(0.4f, 1.3f, 0.4f));
+                    Part(hip, "Hoof", new Vector3(0f, -1.38f, 0.05f), new Vector3(0.5f, 0.24f, 0.55f));
+                }
 
             var agent = prefab.AddComponent<NavMeshAgent>();
             agent.enabled = false; // switched on once spawned onto a moon
@@ -61,6 +77,8 @@ namespace BeetleBulls
                 new EnemyBehaviourState { name = "Charging" },
             };
 
+            prefab.AddComponent<BullBody>();
+
             // Touching and shovel hits both go through this trigger.
             GameObject hitbox = Child(prefab, "Hitbox", new Vector3(0f, 1.6f, 0.4f), EnemiesLayer);
             hitbox.tag = "Enemy";
@@ -80,7 +98,19 @@ namespace BeetleBulls
             node.maxRange = 40;
             node.requiresLineOfSight = true;
 
-            Enemies.RegisterEnemy(Type, rarity, Levels.LevelTypes.All, Enemies.SpawnType.Outside, null, null);
+            Bestiary = ScriptableObject.CreateInstance<TerminalNode>();
+            Bestiary.creatureName = "Beetle Bull";
+            Bestiary.clearPreviousText = true;
+            Bestiary.maxCharactersToType = 2000;
+            Bestiary.displayText = "BEETLE BULL\n\nSigurd's Danger Level: 10%\n\n" +
+                "A large animal that seems to be made of metal. It goes about its own business and " +
+                "has a fondness for bridges and parked ships.\n\nIf you hit one, it will lower its head " +
+                "and moo. That is your moment to leave.\n\n";
+
+            var keyword = ScriptableObject.CreateInstance<TerminalKeyword>();
+            keyword.word = "beetle bull";
+
+            Enemies.RegisterEnemy(Type, rarity, Levels.LevelTypes.All, Enemies.SpawnType.Outside, Bestiary, keyword);
         }
 
         private static GameObject Child(GameObject parent, string name, Vector3 position, int layer)
