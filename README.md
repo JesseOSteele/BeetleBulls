@@ -2,7 +2,7 @@
 
 A Lethal Company mod that brings back Beetle Bulls: passive bulls made of metal that go about their own business.
 
-**Status:** early skeleton. The plugin loads and logs a message. Behaviour code is drafted but untested, and no bulls spawn yet.
+**Status:** first playable draft with a boxy placeholder bull. It builds, but has not been tested in game.
 
 ## Design
 
@@ -13,15 +13,14 @@ A Lethal Company mod that brings back Beetle Bulls: passive bulls made of metal 
 - At take-off: hops off (first), rides to orbit (later)
 - When hit: a short charge that does light damage but knocks the player far, then calm again
 
-## Roadmap
+## Settings
 
-1. Plugin loads in game
-2. Placeholder bull spawns outdoors
-3. Passive wandering behaviour
-4. Metal model and animations
-5. Sounds, scan node and bestiary entry
+In `BepInEx/config/JesseOSteele.BeetleBulls.cfg`:
 
-## Build
+- `TakeOffBehaviour`: `HopOff` (default) or `RideToOrbit`. Riders are not visible in orbit; they reappear at the next moon.
+- `SpawnWeight`: raise to `1000` while testing.
+
+## Build and install
 
 Needs the .NET SDK.
 
@@ -29,7 +28,13 @@ Needs the .NET SDK.
 dotnet build -c Release
 ```
 
-Copy `bin/Release/netstandard2.1/BeetleBulls.dll` into your profile's `BepInEx/plugins` folder.
+Install **BepInExPack** and **LethalLib** in your profile, then copy `bin/Release/netstandard2.1/BeetleBulls.dll` into its `BepInEx/plugins` folder.
+
+## To do
+
+- Test in game, including whether a bull can collapse a bridge
+- Proper model and animations
+- Sounds and a bestiary entry
 
 ## Licence
 

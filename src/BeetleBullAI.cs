@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace BeetleBulls
 {
-    // Behaviour only. Nothing spawns this yet: it still needs a prefab and an EnemyType.
+    // Behaviour for the bull built in BullPrefab.
     public class BeetleBullAI : EnemyAI
     {
         private enum State { Wandering, Visiting, Warning, Charging }
@@ -21,6 +21,26 @@ namespace BeetleBulls
         private float stateTimer;
         private float shoveCooldown;
         private Vector3 favouriteSpot;
+        private bool riding;
+
+        public override void Start()
+        {
+            agent.enabled = true;
+            PaintMetal();
+            base.Start();
+        }
+
+        // The game uses HDRP, so the default cube material has to be replaced.
+        private void PaintMetal()
+        {
+            Shader shader = Shader.Find("HDRP/Lit");
+            if (shader == null) return;
+
+            var metal = new Material(shader) { color = new Color(0.35f, 0.38f, 0.42f) };
+            metal.SetFloat("_Metallic", 0.9f);
+            metal.SetFloat("_Smoothness", 0.55f);
+            foreach (var part in meshRenderers) part.sharedMaterial = metal;
+        }
 
         public override void Update()
         {
@@ -35,7 +55,7 @@ namespace BeetleBulls
 
             if (StartOfRound.Instance.shipIsLeaving && IsAboard())
             {
-                HopOff();
+                LeaveWithShip();
                 return;
             }
 
@@ -109,7 +129,20 @@ namespace BeetleBulls
 
         private bool IsAboard() => StartOfRound.Instance.shipBounds.bounds.Contains(transform.position);
 
-        // Step one for take-off. Riding to orbit comes later.
+        private void LeaveWithShip()
+        {
+            if (Plugin.TakeOff.Value == TakeOffBehaviour.HopOff)
+            {
+                HopOff();
+            }
+            else if (!riding)
+            {
+                riding = true;
+                agent.speed = 0f;
+                Stowaways.Count++;
+            }
+        }
+
         private void HopOff()
         {
             Vector3 ship = StartOfRound.Instance.middleOfShipNode.position;
