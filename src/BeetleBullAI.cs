@@ -38,7 +38,12 @@ namespace BeetleBulls
             Material? rust = Rust.Material;
             if (rust == null) return;
 
-            foreach (var part in meshRenderers) part.sharedMaterial = rust;
+            var eyes = new Material(rust);
+            eyes.SetTexture("_BaseColorMap", null);
+            eyes.color = new Color(0.03f, 0.03f, 0.03f);
+            eyes.SetFloat("_Smoothness", 0.8f);
+
+            foreach (var part in meshRenderers) part.sharedMaterial = part.name == "Eye" ? eyes : rust;
         }
 
         public override void Update()

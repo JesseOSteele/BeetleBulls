@@ -6,4 +6,5 @@
 - Take-off: hop off or ride along
 - Walk animation, generated clank and moo, bestiary entry
 - Bridges ignore bulls
+- Redesigned as a giant beetle with bull horns
 - Rounder body with a generated rust texture

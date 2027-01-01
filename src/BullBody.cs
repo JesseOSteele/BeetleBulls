@@ -41,9 +41,9 @@ namespace BeetleBulls
             float swing = moved / Time.deltaTime > 0.2f ? Mathf.Sin(stride) * 25f : 0f;
             for (int i = 0; i < legs.Length; i++)
             {
-                // Diagonal legs move together.
-                float side = i == 0 || i == 3 ? 1f : -1f;
-                legs[i].localRotation = Quaternion.Euler(swing * side, 0f, 0f);
+                // Tripod gait, like a real beetle.
+                float side = i % 2 == 0 ? 1f : -1f;
+                legs[i].localRotation = Quaternion.Euler(0f, swing * side * 0.8f, 0f);
             }
 
             int step = Mathf.FloorToInt(stride / Mathf.PI);

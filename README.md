@@ -6,7 +6,7 @@ A Lethal Company mod that brings back Beetle Bulls: passive bulls made of metal 
 
 ## Design
 
-- Passive metal bulls, about Eyeless Dog size
+- Passive, giant rusty beetles with bull horns, about Eyeless Dog size
 - Wander about their own business, drawn to bridges and the ship
 - Never break bridges
 - Can come aboard the ship
