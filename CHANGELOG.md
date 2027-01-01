@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+- Now an add-on for the original Beetle Bull by Y4NGZ313
+
 ## 0.1.0
 
 - First draft: placeholder bull that wanders, visits bridges and the ship, and shoves back

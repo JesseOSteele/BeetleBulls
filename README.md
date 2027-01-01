@@ -1,40 +1,36 @@
 # BeetleBulls
 
-A Lethal Company mod that brings back Beetle Bulls: passive bulls made of metal that go about their own business.
+A small Lethal Company add-on for the **Beetle Bull by Y4NGZ313**, from their
+[Anomalies](https://thunderstore.io/c/lethal-company/p/Y4NGZ313/Anomalies/) mod. This repo contains none of that mod's files.
 
-**Status:** first draft with a round, rusty bull, simple walk animation, generated sounds and a bestiary entry. It builds, but has not been tested in game.
+**Status:** builds, but not yet tested in game.
 
-## Design
+## What it adds
 
-- Passive, giant rusty beetles with bull horns, about Eyeless Dog size
-- Wander about their own business, drawn to bridges and the ship
-- Never break bridges
-- Can come aboard the ship
-- At take-off: hops off (first), rides to orbit (later)
-- When hit: a short charge that does light damage but knocks the player far, then calm again
+- Calm bulls now and then visit bridges and the ship
+- Bridges ignore bulls
+- At take-off, a bull aboard hops off (default) or rides along to the next moon
+
+## You need
+
+- BepInExPack and DawnLib
+- `Y4NGZBeetleBull.dll` and `beetlebull.bundle` from Anomalies 2.0.3, in `BepInEx/plugins`
+
+Everyone in the lobby needs the same setup.
 
 ## Settings
 
-In `BepInEx/config/JesseOSteele.BeetleBulls.cfg`:
+- `BepInEx/config/JesseOSteele.BeetleBulls.cfg`: `TakeOffBehaviour` is `HopOff` or `RideToOrbit`. Riders are not visible in orbit.
+- The bull's own config: `RamDamage` and `RamLaunchForce` set how much a hit hurts and how far it throws you.
 
-- `TakeOffBehaviour`: `HopOff` (default) or `RideToOrbit`. Riders are not visible in orbit; they reappear at the next moon.
-- `SpawnWeight`: raise to `1000` while testing.
-
-## Build and install
-
-Needs the .NET SDK.
+## Build
 
 ```sh
 dotnet build -c Release
 ```
 
-Install **BepInExPack** and **LethalLib** in your profile, then copy `bin/Release/netstandard2.1/BeetleBulls.dll` into its `BepInEx/plugins` folder.
-
-## To do
-
-- Test everything in game, including the bridge protection
-- Replace the model built from basic shapes with a proper one
+Copy `bin/Release/netstandard2.1/BeetleBulls.dll` into `BepInEx/plugins`.
 
 ## Licence
 
-MIT
+MIT, for this add-on only.

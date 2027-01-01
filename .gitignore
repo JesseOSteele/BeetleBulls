@@ -3,3 +3,7 @@ obj/
 *.user
 .vs/
 .idea/
+# never commit the original mod's files
+*.bundle
+Y4NGZ*.dll
+*.zip

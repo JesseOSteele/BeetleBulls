@@ -7,7 +7,14 @@ namespace BeetleBulls
     // The count is not saved: quitting the game forgets any bulls still aboard.
     internal static class Stowaways
     {
-        internal static int Count;
+        private static EnemyType? type;
+        private static int count;
+
+        internal static void Add(EnemyType bull)
+        {
+            type = bull;
+            count++;
+        }
 
         [HarmonyPatch(typeof(StartOfRound), nameof(StartOfRound.OnShipLandedMiscEvents))]
         [HarmonyPostfix]
@@ -16,8 +23,8 @@ namespace BeetleBulls
             if (!StartOfRound.Instance.IsServer || !StartOfRound.Instance.currentLevel.spawnEnemiesAndScrap) return;
 
             Vector3 ship = StartOfRound.Instance.middleOfShipNode.position;
-            for (; Count > 0; Count--)
-                RoundManager.Instance.SpawnEnemyGameObject(ship, 0f, -1, BullPrefab.Type);
+            for (; count > 0 && type != null; count--)
+                RoundManager.Instance.SpawnEnemyGameObject(ship, 0f, -1, type);
         }
     }
 }

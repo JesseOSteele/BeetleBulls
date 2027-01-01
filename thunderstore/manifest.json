@@ -1,7 +1,7 @@
 {
   "name": "BeetleBulls",
-  "version_number": "0.1.0",
+  "version_number": "0.2.0",
   "website_url": "https://github.com/JesseOSteele/BeetleBulls",
-  "description": "Brings back Beetle Bulls: passive metal bulls with a soft spot for bridges and your ship.",
-  "dependencies": ["BepInEx-BepInExPack-5.4.2100", "Evaisa-LethalLib-1.2.0"]
+  "description": "Add-on for the Beetle Bull by Y4NGZ313: bulls visit bridges and your ship.",
+  "dependencies": ["BepInEx-BepInExPack-5.4.2100"]
 }
