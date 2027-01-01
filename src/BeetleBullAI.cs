@@ -33,16 +33,12 @@ namespace BeetleBulls
             scan.creatureScanID = BullPrefab.Bestiary.creatureFileID;
         }
 
-        // The game uses HDRP, so the default cube material has to be replaced.
         private void PaintMetal()
         {
-            Shader shader = Shader.Find("HDRP/Lit");
-            if (shader == null) return;
+            Material? rust = Rust.Material;
+            if (rust == null) return;
 
-            var metal = new Material(shader) { color = new Color(0.35f, 0.38f, 0.42f) };
-            metal.SetFloat("_Metallic", 0.9f);
-            metal.SetFloat("_Smoothness", 0.55f);
-            foreach (var part in meshRenderers) part.sharedMaterial = metal;
+            foreach (var part in meshRenderers) part.sharedMaterial = rust;
         }
 
         public override void Update()
